@@ -1,0 +1,185 @@
+import sqlite3
+
+from flask import Flask, render_template, redirect, url_for
+app= Flask(__name__)
+
+
+# Connexion à la base de données
+conn = sqlite3.connect("systemereservation.db")
+print("connexion établie")
+cursor = conn.cursor()
+
+# Création de la table utilisateurs
+cursor.execute('''
+    CREATE TABLE IF NOT EXISTS utilisateurs (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nom TEXT NOT NULL,
+        prenom TEXT NOT NULL,
+        email TEXT NOT NULL UNIQUE,
+        mot_de_passe TEXT NOT NULL
+    )
+''')
+print("table utilisateurs créée")
+
+# Insertion d'un utilisateur
+cursor.execute("INSERT INTO utilisateurs (nom, prenom, email, mot_de_passe) VALUES (?, ?, ?, ?)", 
+               ('dbaich', 'maya', 'mayadbaich@gmail.com', '123'))
+conn.commit()
+
+# Création de la table hotel
+cursor.execute('''
+    CREATE TABLE IF NOT EXISTS hotel (
+        idhotel INTEGER PRIMARY KEY AUTOINCREMENT,
+        nom TEXT NOT NULL,
+        adresse TEXT NOT NULL,
+        tarif REAL NOT NULL
+    )
+''')
+print("table hotel créée")
+
+# Insertion dans la table hotel
+cursor.execute("INSERT INTO hotel (nom, adresse, tarif) VALUES (?, ?, ?)",
+               ('Hotel Paradis', 'Paris', 150.00))
+conn.commit()
+
+# Création de la table chambre
+cursor.execute('''
+    CREATE TABLE IF NOT EXISTS chambre (
+        idchambre INTEGER PRIMARY KEY AUTOINCREMENT,
+        idhotel INTEGER NOT NULL,
+        type TEXT NOT NULL,
+        disponibilite TEXT NOT NULL,
+        FOREIGN KEY (idhotel) REFERENCES hotel(idhotel)
+    )
+''')
+print("table chambre créée")
+conn.commit()
+
+# Insertion dans la table chambre
+cursor.execute('INSERT INTO chambre (idhotel, type, disponibilite) VALUES (?, ?, ?)',
+               (1, 'Chambre double', 'disponible'))
+conn.commit()
+
+# Création de la table reservations
+cursor.execute('''
+    CREATE TABLE IF NOT EXISTS reservations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        id_utilisateur INTEGER NOT NULL,
+        id_chambre INTEGER NOT NULL,
+        datearrivee TEXT NOT NULL,
+        datedepart TEXT NOT NULL,
+        statut TEXT NOT NULL,
+        FOREIGN KEY (id_utilisateur) REFERENCES utilisateurs(id),
+        FOREIGN KEY (id_chambre) REFERENCES chambre(idchambre)
+    )
+''')
+print("table reservations créée")
+
+# Insertion dans la table reservations
+cursor.execute("INSERT INTO reservations (id_utilisateur, id_chambre, datearrivee, datedepart, statut) VALUES (?, ?, ?, ?, ?)",
+               (1, 1, '2024-11-05', '2024-11-10', 'confirmée'))
+conn.commit()
+
+#
+# Fonction pour inscrire un utilisateur
+def inscription():
+    nom = input("Entrez votre nom: ")
+    prenom = input("Entrez votre prénom: ")
+    email = input("Entrez votre email: ")
+    mot_de_passe = input("Entrez votre mot de passe: ")
+
+    # Vérification si l'email existe déjà
+    cursor.execute("SELECT * FROM utilisateurs WHERE email = ?", (email,))
+    if cursor.fetchall():
+        print("Email déjà utilisé. Veuillez essayer avec un autre.")
+    else:
+        cursor.execute("INSERT INTO utilisateurs (nom, prenom, email, mot_de_passe) VALUES (?, ?, ?, ?)", 
+                       (nom, prenom, email, mot_de_passe))
+        conn.commit()
+        print("Inscription réussie!")
+
+# Fonction pour connecter un utilisateur
+def connexion():
+    email = input("Entrez votre email: ")
+    mot_de_passe = input("Entrez votre mot de passe: ")
+
+    # Vérification si un utilisateur avec cet email et mot de passe existe
+    cursor.execute("SELECT * FROM utilisateurs WHERE email = ? AND mot_de_passe = ?", (email, mot_de_passe))
+    utilisateurs = cursor.fetchall() 
+
+   # Si la liste des utilisateurs n'est pas vide
+    if utilisateurs:
+        print("Connexion réussie!")
+    else:
+        print("Email ou mot de passe incorrect.")
+    
+# Fonction pour mettre à jour le profil d'un utilisateur 
+def modifier_profil(id_utilisateur, nouveau_nom, nouveau_prenom, nouvel_email, nouveau_mot_de_passe):
+    cursor.execute('''UPDATE utilisateurs 
+                      SET nom = ?, prenom = ?, email = ?, mot_de_passe = ? 
+                      WHERE id = ?''', 
+                   (nouveau_nom, nouveau_prenom, nouvel_email, nouveau_mot_de_passe, id_utilisateur))
+    conn.commit()
+    print("Profil mis à jour.")
+
+#
+# Création de la classe hôtel
+class Hotel:
+    def __init__(self, idhotel, nom, adresse, tarif):
+        self.idhotel = idhotel
+        self.nom = nom
+        self.adresse = adresse
+        self.tarif = tarif
+
+    # Fonction pour l'affichage de l'hôtel
+    def __str__(self):
+        return f"{self.nom}, {self.adresse}, {self.tarif} $/nuit"
+    
+    # Fonction pour l'affichage des détails
+    def afficher_details_hotel(self):
+        # Affichage les détails de l'hôtel
+        print(f"Nom de l'hôtel : {self.nom}")
+        print(f"Adresse : {self.adresse}")
+        print(f"Tarif : {self.tarif} $/nuit")
+
+#
+# Fonction pour faire la réservation 
+def faire_reservation(id_utilisateur, id_chambre, datearrivee, datedepart):
+    cursor.execute("SELECT disponibilite FROM chambre WHERE idchambre = ?", (id_chambre,))
+    chambre = cursor.fetchone()
+    if chambre[0] == 'disponible':
+        cursor.execute("INSERT INTO reservations (id_utilisateur, id_chambre, datearrivee, datedepart, statut) VALUES (?, ?, ?, ?, ?)",
+                       (id_utilisateur, id_chambre, datearrivee, datedepart, "confirmée"))
+        cursor.execute("UPDATE chambre SET disponibilite = 'non disponible' WHERE idchambre = ?", (id_chambre,))
+        conn.commit()
+        print("Réservation confirmée.")
+    else:
+        print("Chambre non disponible.")
+
+# Fonction pour consulter la résevation 
+def consulter_reservations(id_utilisateur):
+    cursor.execute("SELECT * FROM reservations WHERE id_utilisateur = ?", (id_utilisateur,))
+    reservations = cursor.fetchall()
+    for reservation in reservations:
+        print(f"Réservation ID: {reservation[0]}, Chambre: {reservation[2]}, Du: {reservation[3]} Au: {reservation[4]}, Statut: {reservation[5]}")
+
+# Fonction pour modifier la réservation 
+def modifier_reservation(id_reservation, nouvelle_datearrivee, nouvelle_datedepart):
+    cursor.execute('''UPDATE reservations 
+                      SET datearrivee = ?, datedepart = ?
+                      WHERE id = ?''',
+                   (nouvelle_datearrivee, nouvelle_datedepart, id_reservation))
+    conn.commit()
+    print("Réservation modifiée.")
+
+# Fonction pour annuler la réservation 
+def annuler_reservation(id_reservation):
+    cursor.execute("SELECT id_chambre FROM reservations WHERE id = ?", (id_reservation,))
+    chambre_id = cursor.fetchone()[0]
+    cursor.execute("DELETE FROM reservations WHERE id = ?", (id_reservation,))
+    cursor.execute("UPDATE chambre SET disponibilite = 'disponible' WHERE idchambre = ?", (chambre_id,))
+    conn.commit()
+    print("Réservation annulée.")
+
+# Fermeture de la connexion
+conn.close()

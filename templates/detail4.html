@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails de l'Hôtel Atlantis The Royal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        header {
+            background-color: #1E2A47;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            border-bottom: 5px solid #ff7f50;
+        }
+        .hotel-details {
+            margin-top: 30px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .hotel-details h2 {
+            color: black;
+        }
+        .hotel-details p {
+            font-size: 16px;
+            color: black;
+        }
+        .hotel-section {
+            margin-top: 40px;
+        }
+        .hotel-section h3 {
+            font-size: 24px;
+            color: black;
+            margin-bottom: 20px;
+        }
+        .facility-images {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .facility-images img {
+            width: 300px; 
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .room-price {
+            font-size: 16px;
+            color: #007bff;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .back-link:hover {
+            background-color: #0056b3;
+        }
+
+        .reserve-button {
+            display: inline-block;
+            background-color: #ff7f50;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .reserve-button:hover {
+            background-color: #ff7f50;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Détails de l'Hôtel Atlantis The Royal</h1>
+</header>
+
+<div class="hotel-details">
+    <h2>Atlantis The Royal</h2>
+    <p><strong>Adresse :</strong> Palm Jumeirah, Dubaï, Émirats Arabes Unis</p>
+    <p><strong>Prix moyen :</strong> À partir de 1 500 € / nuit</p>
+    <p><strong>Description :</strong> Atlantis The Royal est l'un des hôtels les plus luxueux de Dubaï. Cet hôtel emblématique offre des vues spectaculaires sur le golfe Persique, des suites ultra-modernes, ainsi qu'un service haut de gamme. Il est également célèbre pour ses installations de loisirs, ses restaurants étoilés, et son spa de renommée mondiale.</p>
+    <p><strong>Équipements :</strong> Wi-Fi gratuit, Piscine à débordement, Spa, Plage privée, Restaurants de chefs célèbres, Service de conciergerie personnalisé.</p>
+    <p><strong>Disponibilité :</strong> Chambres disponibles pour des dates flexibles.</p>
+
+    <a href="{{ url_for('reservation4') }}" class="reserve-button">Réserver maintenant</a>
+</div>
+
+<div class="hotel-section">
+    <h3>Chambres</h3>
+    <p>Découvrez nos chambres luxueuses et spacieuses, idéales pour une expérience inoubliable à Dubaï. Chaque chambre dispose de grandes fenêtres offrant une vue sur la mer ou le Palm Jumeirah, ainsi que d'une salle de bain en marbre de luxe. Choisissez la chambre qui vous convient :</p>
+    <div class="facility-images">
+        <div class="room">
+            <img src="{{ url_for('static', filename='images/c1a.png') }}" alt="Chambre Standard Atlantis">
+            <p class="room-price">À partir de 1 500 € / nuit</p>
+        </div>
+        <div class="room">
+            <img src="{{ url_for('static', filename='images/c2a.png') }}" alt="Chambre Luxe Atlantis">
+            <p class="room-price">À partir de 3 000 € / nuit</p>
+        </div>
+        <div class="room">
+            <img src="{{ url_for('static', filename='images/c3a.png') }}" alt="Suite Présidentielle Atlantis">
+            <p class="room-price">À partir de 10 000 € / nuit</p>
+        </div>
+    </div>
+</div>
+
+<div class="hotel-section">
+    <h3>Restaurants</h3>
+    <p>Atlantis The Royal propose plusieurs restaurants gastronomiques, gérés par des chefs célèbres. Profitez d'une expérience culinaire inédite :</p>
+    <div class="facility-images">
+        <img src="{{ url_for('static', filename='images/r1a.jpg') }}" alt="Restaurant Atlantis">
+        <img src="{{ url_for('static', filename='images/r2a.png') }}" alt="Restaurant Atlantis">
+        <img src="{{ url_for('static', filename='images/r3a.png') }}" alt="Restaurant Atlantis">
+    </div>
+    <p><strong>Restaurant Nobu</strong> : Un restaurant japonais de renommée mondiale offrant une cuisine fusion raffinée.</p>
+    <p><strong>Cloud 22</strong> : Un bar et restaurant avec une vue panoramique et une atmosphère chic.</p>
+</div>
+
+<div class="hotel-section">
+    <h3>Piscines et Bien-être</h3>
+    <p>Profitez de nos installations de détente et de bien-être :</p>
+    <div class="facility-images">
+        <img src="{{ url_for('static', filename='images/p1a (2).png') }}" alt="Piscine Atlantis">
+        <img src="{{ url_for('static', filename='images/p2a.png') }}" alt="Piscine Atlantis">
+        <img src="{{ url_for('static', filename='images/p3a.png') }}" alt="Piscine Atlantis">
+    </div>
+    <p><strong>Piscine à débordement</strong> : Relaxez-vous dans notre piscine spectaculaire avec vue sur le golfe Persique.</p>
+    <p><strong>Spa Atlantis</strong> : Un spa de luxe avec des soins exclusifs pour vous revitaliser et vous détendre.</p>
+</div>
+
+<div class="hotel-section">
+    <h3>Contactez-nous</h3>
+    <p>Pour plus d'informations ou pour toute demande particulière, n'hésitez pas à nous contacter :</p>
+    <ul>
+        <li><strong>Numéro de téléphone :</strong> +971 4 426 1000</li>
+        <li><strong>Email :</strong> reservations@atlantis.com</li>
+    </ul>
+    <a href="{{ url_for('affichage') }}" class="back-link">Retour à la page d'accueil</a>
+</div>
+
+</body>
+</html>

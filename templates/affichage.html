@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultats de Recherche</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #222; 
+            color: white;
+            padding: 20px 0;
+        }
+
+        header nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        header .logo h1 {
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        header .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        header .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        header .nav-links a:hover {
+            color: #ff7f50;
+        }
+
+        .hotel-list {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-around;
+        }
+
+        .hotel-item {
+            background-color: #fff;
+            width: 280px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hotel-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .hotel-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .hotel-item .content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hotel-item h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .hotel-item p {
+            font-size: 16px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .hotel-item a {
+            display: inline-block;
+            text-decoration: none;
+            background-color: #ff7f50;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            border-radius: 50px;
+            transition: background-color 0.3s ease;
+        }
+
+        .hotel-item a:hover {
+            background-color: #e06a3e; 
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        @media screen and (max-width: 768px) {
+            .hotel-list {
+                justify-content: center;
+            }
+
+            .hotel-item {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>HotelFinder</h1>
+            </div>
+        </nav>
+    </header>
+
+    <div class="hotel-list">
+        <div class="hotel-item">
+            <img src="{{ url_for('static', filename='images/ritz.png') }}" alt="Hôtel Ritz">
+            <div class="content">
+                <h2>Le Ritz</h2>
+                <p>Un hôtel élégant situé en plein centre-ville, avec une vue imprenable sur la ville.</p>
+                <a href="{{ url_for('hotel_detail_1') }}">Voir les détails</a>
+            </div>
+        </div>
+
+        <div class="hotel-item">
+            <img src="{{ url_for('static', filename='images/palazzo.png') }}" alt="Hôtel Palazzo Avino">
+            <div class="content">
+                <h2>Palazzo Avino</h2>
+                <p>Un cadre moderne et luxueux avec des équipements de classe mondiale pour des vacances parfaites.</p>
+                <a href="{{ url_for('hotel_detail_2') }}">Voir les détails</a>
+            </div>
+        </div>
+
+        <div class="hotel-item">
+            <img src="{{ url_for('static', filename='images/mamounia.jpg') }}" alt="Hôtel Mamounia">
+            <div class="content">
+                <h2>Mamounia</h2>
+                <p>Un palais emblématique au cœur de Marrakech, alliant élégance marocaine traditionnelle et luxe moderne.</p>
+                <a href="{{ url_for('hotel_detail_3') }}">Voir les détails</a>
+            </div>
+        </div>
+
+        <div class="hotel-item">
+            <img src="{{ url_for('static', filename='images/atlantis.jpg') }}" alt="Hôtel Atlantis">
+            <div class="content">
+                <h2>Atlantis The Royal</h2>
+                <p>Un hôtel ultramoderne situé sur la célèbre Palm Jumeirah, offrant une vue spectaculaire sur le golfe Persique et un service de luxe inégalé..</p>
+                <a href="{{ url_for('hotel_detail_4') }}">Voir les détails</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 HotelFinder - Tous droits réservés</p>
+    </footer>
+</body>
+
+</html>
